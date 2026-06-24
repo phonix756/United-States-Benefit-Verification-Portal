@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>United States Benefit Verification Portal — Step 1 of 3</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 30%), #eef2ff;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: min(1140px, 100%);
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.12);
+      border: 1px solid #dbeafe;
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+      padding: 40px 48px;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #f8fafc;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 2.6vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+    header p {
+      margin: 16px 0 0;
+      max-width: 700px;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(248, 250, 252, 0.92);
+    }
+    .logo-block {
+      display: grid;
+      justify-items: end;
+      gap: 10px;
+      text-align: right;
+    }
+    .logo-block .seal {
+      width: 90px;
+      height: 90px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.16);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-size: 0.85rem;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #f8fafc;
+    }
+    .content {
+      padding: 36px 48px 48px;
+      display: grid;
+      gap: 28px;
+    }
+    .grid-two {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.4fr 0.9fr;
+    }
+    .section {
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05);
+    }
+    .section h2 {
+      margin: 0 0 18px;
+      font-size: 1.25rem;
+      color: #0f172a;
+    }
+    .field-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .field {
+      display: grid;
+      gap: 10px;
+    }
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    input, textarea, select {
+      width: 100%;
+      min-height: 48px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 1rem;
+      color: #0f172a;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+      background: #ffffff;
+    }
+    .summary-card {
+      display: grid;
+      gap: 18px;
+      padding: 24px;
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid #dbeafe;
+    }
+    .summary-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+    .summary-item {
+      display: grid;
+      gap: 8px;
+    }
+    .summary-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #475569;
+    }
+    .summary-item span {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .alert-box {
+      border-left: 4px solid #1d4ed8;
+      padding: 18px 20px;
+      background: #eff6ff;
+      border-radius: 18px;
+      color: #1e40af;
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+    .payment-methods {
+      display: grid;
+      gap: 16px;
+    }
+    .payment-method {
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.05);
+    }
+    .payment-method h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .payment-method p {
+      margin: 0;
+      color: #475569;
+      line-height: 1.65;
+    }
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .btn-primary,
+    .button-secondary {
+      appearance: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-primary {
+      border: none;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 16px 28px;
+      box-shadow: 0 14px 26px rgba(29, 78, 216, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: #1e40af;
+    }
+    .button-secondary {
+      border: 1px solid #1d4ed8;
+      background: transparent;
+      color: #1d4ed8;
+      padding: 16px 26px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .button-secondary:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .status-pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 700;
+    }
+    .status-pill.pending {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+    .status-pill.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .note-text {
+      font-size: 0.95rem;
+      color: #475569;
+      line-height: 1.75;
+    }
+    .page-label {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: rgba(248, 250, 252, 0.9);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 980px) {
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+      .content {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>United States Benefit Verification Portal</h1>
+        <p>Authorized by the U.S. Benefit Administration, this portal verifies eligibility and confirms your payment authorization before fund release. Complete the form accurately for review and confirmation.</p>
+        <p class="page-label">Step 1 of 3 — Primary verification and personal record submission</p>
+      </div>
+      <div class="logo-block">
+        <div class="seal">U.S. BENEFIT AUTHORITY</div>
+        <span>Verification reference:</span>
+        <strong>USBA-2026-9845</strong>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="status-row">
+        <span class="status-pill success">Review started</span>
+        <span class="status-pill pending">Step 1 of 3: Benefit verification</span>
+      </div>
+
+      <div class="grid-two">
+        <form class="section" id="verificationForm">
+          <h2>Benefit Verification Details</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="fullName">Full legal name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="First Last" required>
+            </div>
+            <div class="field">
+              <label for="dob">Date of birth</label>
+              <input type="date" id="dob" name="dob" required>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="ssnLast4">SSN last 4 digits</label>
+              <input type="text" id="ssnLast4" name="ssnLast4" maxlength="4" inputmode="numeric" placeholder="9876" required>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+            </div>
+            <div class="field">
+              <label for="address">Mailing address</label>
+              <input type="text" id="address" name="address" placeholder="Street, city, state, ZIP" required>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="governanceCode">Primary governance code</label>
+              <select id="governanceCode" name="governanceCode" required>
+                <option value="">Select program</option>
+                <option>2026</option>
+                <option>Primary Tax Relief Advocate</option>
+              </select>
+            </div>
+          </div>
+          <p class="note-text">Your personal information is required to verify benefit eligibility and to match this request with federal records.</p>
+        </form>
+
+        <aside class="summary-card">
+          <h3>Benefit summary</h3>
+          <div class="summary-item"><strong>Authorized amount</strong><span>$400,000</span></div>
+          <div class="summary-item"><strong>Release schedule</strong><span>$25,000 weekly for 16 weeks</span></div>
+          <div class="summary-item"><strong>Program code</strong><span>USBA-2026-9845</span></div>
+          <div class="summary-item"><strong>Status</strong><span>Step 1: Verification in progress</span></div>
+          <div class="summary-item"><strong>Benefit type</strong><span>Federal Disbursement Authorization</span></div>
+        </aside>
+      </div>
+
+      <div class="section">
+        <h2>Proceed to payment authorization</h2>
+        <p class="note-text">After verification details are saved, continue to step 2 to confirm the advocate fee and transfer details.</p>
+        <div class="form-footer">
+          <button type="button" class="btn-primary" id="continueBtn">Continue to Step 2</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const pageFields = ['fullName','dob','ssnLast4','email','phone','address','governanceCode'];
+    const continueBtn = document.getElementById('continueBtn');
+
+    function restorePageOne() {
+      pageFields.forEach((field) => {
+        const element = document.getElementById(field);
+        const storedValue = localStorage.getItem(field);
+        if (element && storedValue !== null) {
+          element.value = storedValue;
+        }
+      });
+    }
+
+    function savePageOne() {
+      pageFields.forEach((field) => {
+        const element = document.getElementById(field);
+        if (element) {
+          localStorage.setItem(field, element.value);
+        }
+      });
+    }
+
+    continueBtn.addEventListener('click', () => {
+      const form = document.getElementById('verificationForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      savePageOne();
+      window.location.href = 'benefit-payment.html';
+    });
+
+    restorePageOne();
+  </script>
+</body>
+</html>

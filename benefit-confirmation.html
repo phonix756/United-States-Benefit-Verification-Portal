@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>United States Benefit Verification Portal — Step 3 of 3</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 30%), #eef2ff;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: min(1140px, 100%);
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.12);
+      border: 1px solid #dbeafe;
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+      padding: 40px 48px;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #f8fafc;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 2.6vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+    header p {
+      margin: 16px 0 0;
+      max-width: 700px;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(248, 250, 252, 0.92);
+    }
+    .logo-block {
+      display: grid;
+      justify-items: end;
+      gap: 10px;
+      text-align: right;
+    }
+    .logo-block .seal {
+      width: 90px;
+      height: 90px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.16);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-size: 0.85rem;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #f8fafc;
+    }
+    .page-label {
+      margin: 18px 0 0;
+      font-size: 0.95rem;
+      color: rgba(248, 250, 252, 0.82);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .content {
+      padding: 36px 48px 48px;
+      display: grid;
+      gap: 28px;
+    }
+    .grid-two {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.4fr 0.9fr;
+    }
+    .section {
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05);
+    }
+    .section h2 {
+      margin: 0 0 18px;
+      font-size: 1.25rem;
+      color: #0f172a;
+    }
+    .field-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .field {
+      display: grid;
+      gap: 10px;
+    }
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    input, textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 1rem;
+      color: #0f172a;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+      background: #ffffff;
+    }
+    .summary-card {
+      display: grid;
+      gap: 18px;
+      padding: 24px;
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid #dbeafe;
+    }
+    .summary-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+    .summary-item {
+      display: grid;
+      gap: 8px;
+    }
+    .summary-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #475569;
+    }
+    .summary-item span {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .alert-box {
+      border-left: 4px solid #1d4ed8;
+      padding: 18px 20px;
+      background: #eff6ff;
+      border-radius: 18px;
+      color: #1e40af;
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .btn-primary,
+    .button-secondary {
+      appearance: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-primary {
+      border: none;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 16px 28px;
+      box-shadow: 0 14px 26px rgba(29, 78, 216, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: #1e40af;
+    }
+    .button-secondary {
+      border: 1px solid #1d4ed8;
+      background: transparent;
+      color: #1d4ed8;
+      padding: 16px 26px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .button-secondary:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .status-pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 700;
+    }
+    .status-pill.pending {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+    .status-pill.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .note-text {
+      font-size: 0.95rem;
+      color: #475569;
+      line-height: 1.75;
+    }
+    @media (max-width: 980px) {
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+      .content {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>United States Benefit Verification Portal</h1>
+        <p class="page-label">Step 3 of 3 — Final authorization and confirmation</p>
+      </div>
+      <div class="logo-block">
+        <div class="seal">U.S. BENEFIT AUTHORITY</div>
+        <span>Verification reference:</span>
+        <strong>USBA-2026-9845</strong>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="status-row">
+        <span class="status-pill success">Fee payment confirmed</span>
+        <span class="status-pill pending">Waiting for final code entry</span>
+      </div>
+
+      <div class="section">
+        <h2>Final Confirmation</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="payerName">Authorized payer name</label>
+            <input type="text" id="payerName" name="payerName" placeholder="Name on file" required>
+          </div>
+          <div class="field">
+            <label for="payerEmail">Contact email</label>
+            <input type="email" id="payerEmail" name="payerEmail" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="feeConfirmationCode">Transfer authorization code</label>
+            <input type="password" id="feeConfirmationCode" name="feeConfirmationCode" placeholder="Enter code after payment" disabled required>
+          </div>
+          <div class="field">
+            <label for="approvalNotes">Additional notes</label>
+            <textarea id="approvalNotes" name="approvalNotes" placeholder="Optional information for review"></textarea>
+          </div>
+        </div>
+        <p class="note-text" id="paymentNote">The transfer authorization code becomes available after fee confirmation on the previous page and will be sent to the email address you provided.</p>
+        <div class="form-footer">
+          <button type="button" class="button-secondary" id="backBtn">Back to Step 2</button>
+          <button type="button" class="btn-primary" id="submitBtn">Submit Verification</button>
+        </div>
+      </div>
+
+      <aside class="summary-card">
+        <h3>Final review</h3>
+        <div class="summary-item"><strong>Advocate fee</strong><span>$470</span></div>
+        <div class="summary-item"><strong>Authorized amount</strong><span>$400,000</span></div>
+        <div class="summary-item"><strong>Transfer code status</strong><span id="codeStatus">Locked</span></div>
+        <div class="summary-item"><strong>Email for code</strong><span id="emailUsed">Not available</span></div>
+        <div class="summary-item"><strong>Receipt status</strong><span id="receiptStatus">No receipt uploaded</span></div>
+        <div class="summary-item"><strong>Current page</strong><span>Step 3 of 3</span></div>
+      </aside>
+    </section>
+  </div>
+
+  <!-- Celebration overlay -->
+  <div id="celebrate" class="celebrate-overlay" aria-hidden="true">
+    <div class="celebrants">
+      <svg class="celebrant" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="20" cy="18" r="6" fill="#fde68a" />
+        <rect x="14" y="28" width="12" height="18" rx="3" fill="#60a5fa" />
+        <path d="M8 28c6 4 12 4 18 0" stroke="#60a5fa" stroke-width="2" fill="none" />
+      </svg>
+      <svg class="celebrant" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="16" r="6" fill="#fca5a5" />
+        <rect x="26" y="26" width="12" height="18" rx="3" fill="#34d399" />
+        <path d="M20 26c6 4 12 4 18 0" stroke="#34d399" stroke-width="2" fill="none" />
+      </svg>
+      <svg class="celebrant" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="44" cy="18" r="6" fill="#c7b3ff" />
+        <rect x="38" y="28" width="12" height="18" rx="3" fill="#fb7185" />
+        <path d="M32 28c6 4 12 4 18 0" stroke="#fb7185" stroke-width="2" fill="none" />
+      </svg>
+    </div>
+    <div class="confetti">
+      <span>🎉</span><span>✨</span><span>🎊</span><span>🎉</span><span>✨</span>
+    </div>
+  </div>
+
+  <script>
+    const feeConfirmationCode = document.getElementById('feeConfirmationCode');
+    const codeStatus = document.getElementById('codeStatus');
+    const paymentNote = document.getElementById('paymentNote');
+    const receiptStatus = document.getElementById('receiptStatus');
+    const emailUsed = document.getElementById('emailUsed');
+    const backBtn = document.getElementById('backBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const payerName = document.getElementById('payerName');
+    const payerEmail = document.getElementById('payerEmail');
+    const approvalNotes = document.getElementById('approvalNotes');
+    const transferCodeValue = '9845';
+      // Inject minimal celebration CSS for this page
+      (function(){
+        const s = document.createElement('style');
+        s.textContent = `
+          .celebrate-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:1200;opacity:0;transition:opacity .25s ease}
+          .celebrate-overlay.visible{opacity:1}
+          .celebrants{display:flex;gap:18px}
+          .celebrant{width:96px;height:96px;animation:bounce 900ms ease-in-out 2}
+          @keyframes bounce{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+          .confetti{position:absolute;top:20%;left:0;right:0;display:flex;justify-content:center;gap:14px;font-size:28px;animation:rise 1600ms ease-out}
+          @keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-160px);opacity:0}}
+        `;
+        document.head.appendChild(s);
+      })();
+
+      function showCelebrate(ms = 2500) {
+        const overlay = document.getElementById('celebrate');
+        if (!overlay) return;
+        overlay.setAttribute('aria-hidden','false');
+        overlay.classList.add('visible');
+        setTimeout(() => {
+          overlay.classList.remove('visible');
+          overlay.setAttribute('aria-hidden','true');
+        }, ms);
+      }
+
+    function restoreFields() {
+      const feePaid = localStorage.getItem('benefitFeePaid') === 'true';
+      if (feePaid) {
+        feeConfirmationCode.disabled = false;
+        paymentNote.textContent = 'Enter the transfer authorization code below to complete verification.';
+        codeStatus.textContent = 'Enabled';
+      } else {
+        feeConfirmationCode.disabled = true;
+        paymentNote.textContent = 'The transfer authorization code becomes available after fee confirmation on the previous page.';
+        codeStatus.textContent = 'Locked';
+      }
+
+      const savedName = localStorage.getItem('payerName');
+      const savedEmail = localStorage.getItem('payerEmail') || localStorage.getItem('email');
+      const savedNotes = localStorage.getItem('approvalNotes');
+      const storedReceipt = localStorage.getItem('receiptFileName');
+      if (savedName) payerName.value = savedName;
+      if (savedEmail) payerEmail.value = savedEmail;
+      if (savedNotes) approvalNotes.value = savedNotes;
+      emailUsed.textContent = savedEmail ? savedEmail : 'Not available';
+      receiptStatus.textContent = storedReceipt ? `Receipt uploaded: ${storedReceipt}` : 'No receipt uploaded';
+    }
+
+    function saveFields() {
+      localStorage.setItem('payerName', payerName.value);
+      localStorage.setItem('payerEmail', payerEmail.value);
+      localStorage.setItem('approvalNotes', approvalNotes.value);
+    }
+
+    backBtn.addEventListener('click', () => {
+      saveFields();
+      window.location.href = 'benefit-payment.html';
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const feePaid = localStorage.getItem('benefitFeePaid') === 'true';
+      if (!feePaid) {
+        alert('Fee payment has not been confirmed. Please return to Step 2 and confirm payment before submitting.');
+        return;
+      }
+      if (!payerName.value || !payerEmail.value) {
+        alert('Please complete the required payer details before submitting.');
+        return;
+      }
+      const storedReceipt = localStorage.getItem('receiptFileName');
+      if (!storedReceipt) {
+        alert('No payment receipt found. Please return to Step 2 and upload the agent payment receipt before submitting.');
+        window.location.href = 'benefit-payment.html';
+        return;
+      }
+      if (feeConfirmationCode.value.trim() !== transferCodeValue) {
+        alert('Transfer authorization code is invalid. Please enter the correct code after payment confirmation.');
+        feeConfirmationCode.focus();
+        return;
+      }
+      saveFields();
+      localStorage.removeItem('benefitFeePaid');
+        showCelebrate(2200);
+        setTimeout(() => {
+          alert('Verification submitted successfully. Your benefit authorization request is now being processed.');
+          window.location.href = 'advocate-intake.html';
+        }, 700);
+    });
+
+    restoreFields();
+  </script>
+</body>
+</html>
